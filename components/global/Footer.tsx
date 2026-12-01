@@ -12,6 +12,7 @@ export function Footer() {
     address: "",
     map_link: "",
     phone: "",
+    whatsapp: "",
     email: "",
     opening_hours: "",
   });

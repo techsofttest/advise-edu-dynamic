@@ -16,6 +16,7 @@ export function Header() {
     id: 0,
     address: "",
     phone: "",
+    whatsapp: "",
     email: "",
     opening_hours: "",
     map_link: "",

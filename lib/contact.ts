@@ -17,6 +17,7 @@ export interface ContactData {
   address: string;
   map_link: string;
   phone: string;
+  whatsapp: string;
   email: string;
   opening_hours: string;
 }
@@ -33,6 +34,7 @@ const emptyContact: ContactData = {
   address: "",
   map_link: "",
   phone: "",
+  whatsapp: "",
   email: "",
   opening_hours: "",
 };
@@ -87,6 +89,7 @@ export async function getContact(): Promise<ContactData> {
       address: contact.address ?? "",
       map_link: contact.map_link ?? "",
       phone: contact.phone ?? "",
+      whatsapp: contact.whatsapp ?? "",
       email: contact.email ?? "",
       opening_hours: contact.opening_hours ?? "",
     };
@@ -127,6 +130,7 @@ export async function getContactPage(): Promise<ContactPage> {
         address: data.contact.address ?? "",
         map_link: data.contact.map_link ?? "",
         phone: data.contact.phone ?? "",
+        whatsapp: data.contact.whatsapp ?? "",
         email: data.contact.email ?? "",
         opening_hours: data.contact.opening_hours ?? "",
       },
