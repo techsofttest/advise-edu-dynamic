@@ -15,6 +15,12 @@ const nextConfig: NextConfig = {
       },
       {
         protocol: "https",
+        hostname: "admin.advisedu.in",
+        port: "",
+        pathname: "/uploads/**",
+      },
+      {
+        protocol: "https",
         hostname: "img.youtube.com",
       },
     ],
