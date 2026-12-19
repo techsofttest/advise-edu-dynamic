@@ -104,6 +104,29 @@ export function Footer() {
 
   const phoneLink = contact.phone.replace(/[^\d+]/g, "");
 
+  // Format dynamic address into four separate lines
+  const address = contact?.address || "";
+
+  const formattedAddress = address
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/&nbsp;|&#160;|&#xA0;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n")
+    .replace(/<p[^>]*>/gi, "")
+    .replace(/<[^>]*>/g, "");
+
+  const addressLines = formattedAddress
+    .split(/[\r\n]+|,(?=[A-Z])/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const addressLine1 = addressLines[0] || "";
+  const addressLine2 = addressLines[1] || "";
+  const addressLine3 = addressLines[2] || "";
+  const addressLine4 = addressLines.slice(3).join(" ") || "";
+
   return (
     <footer className="bg-[#101010] text-white pt-14 pb-8">
       <div className="mx-auto max-w-[1440px] px-6 sm:px-12 md:px-16 lg:px-24">
@@ -158,24 +181,28 @@ export function Footer() {
               >
                 B.Tech Pathways
               </a>
+
               <a
                 href="/arts"
                 className="text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
                 Arts &amp; Science
               </a>
+
               <a
                 href="/attestation"
                 className="text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
                 Embassy Attestation
               </a>
+
               <a
                 href="/#counselling"
                 className="text-sm font-medium text-white/80 hover:text-white transition-colors"
               >
                 Personal Counselling
               </a>
+
               <a
                 href="/#check-eligibility"
                 className="text-sm font-medium text-white/80 hover:text-white transition-colors"
@@ -185,7 +212,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 2: Dynamic B.Tech Programs - First 5 Only */}
+          {/* Column 2: B.Tech Programs */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white/70">
               B.Tech Programs
@@ -204,7 +231,7 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 3: Dynamic Services */}
+          {/* Column 3: Services */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white/70">
               Services
@@ -223,20 +250,28 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Column 4: Dynamic Contact Details */}
+          {/* Column 4: Contact Details */}
           <div>
             <h4 className="text-xs font-bold uppercase tracking-wider text-white/70">
               Contact Details
             </h4>
 
             <div className="mt-4 flex flex-col gap-3.5 text-sm text-white/80 font-medium">
-              {contact.address && (
+              {/* Address */}
+              {address && (
                 <div className="flex items-start gap-3">
                   <MapPin className="h-5 w-5 text-white/70 shrink-0 mt-0.5" />
-                  <span>{contact.address}</span>
+
+                  <div className="leading-5">
+                    {addressLine1 && <p>{addressLine1}</p>}
+                    {addressLine2 && <p>{addressLine2}</p>}
+                    {addressLine3 && <p>{addressLine3}</p>}
+                    {addressLine4 && <p>{addressLine4}</p>}
+                  </div>
                 </div>
               )}
 
+              {/* Phone */}
               {contact.phone && (
                 <a
                   href={`tel:${phoneLink}`}
@@ -247,6 +282,7 @@ export function Footer() {
                 </a>
               )}
 
+              {/* Email */}
               {contact.email && (
                 <a
                   href={`mailto:${contact.email}`}
@@ -257,6 +293,7 @@ export function Footer() {
                 </a>
               )}
 
+              {/* Opening Hours */}
               {contact.opening_hours && (
                 <div className="flex items-start gap-3 text-xs text-white/70 pt-1">
                   <Clock className="h-4 w-4 text-white/70 shrink-0 mt-0.5" />
